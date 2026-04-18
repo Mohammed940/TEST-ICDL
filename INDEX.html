@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اختبار ICDL شامل - 30 سؤال</title>
+    <style>
+        /* استيراد خط عربي جميل من جوجل */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+        :root {
+            --primary-color: #673ab7;
+            --secondary-color: #512da8;
+            --bg-color: #f0ebf8;
+            --white: #ffffff;
+            --text-color: #202124;
+            --gray: #5f6368;
+            --success: #0f9d58;
+            --error: #d93025;
+            --warning: #f9ab00;
+            --gold: #fbc02d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 10px;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 700px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* رأس الصفحة */
+        .header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .timer-display {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .timer-warning {
+            background-color: #ff5252;
+            animation: pulse-timer 1s infinite;
+        }
+
+        @keyframes pulse-timer {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* المحتوى الرئيسي */
+        .quiz-body {
+            padding: 25px 20px;
+            flex: 1;
+        }
+
+        /* شاشة البداية */
+        .start-screen {
+            text-align: center;
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dadce0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .start-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.3s;
+            margin-top: 10px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .start-btn:active {
+            background-color: var(--secondary-color);
+            transform: scale(0.98);
+        }
+
+        /* شاشة الأسئلة */
+        .question-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #dadce0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+        }
+
+        .option-item:hover {
+            background-color: #f8f9fa;
+            border-color: var(--primary-color);
+        }
+
+        .option-item.selected {
+            background-color: #e8e0f0;
+            border-color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .radio-circle {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #5f6368;
+            border-radius: 50%;
+            margin-left: 15px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .radio-circle {
+            border-color: var(--primary-color);
+        }
+
+        .option-item.selected .radio-circle::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* أزرار التنقل */
+        .footer-nav {
+            padding: 15px 20px;
+            border-top: 1px solid #dadce0;
+            display: none;
+            background: #fff;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary-color);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 10px 15px;
+        }
+
+        .nav-btn.next {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 6px;
+            width: 100px;
+            text-align: center;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* شاشة النتيجة */
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            background-color: var(--bg-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--primary-color);
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* شارة المستوى */
+        .level-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .message.pass { color: var(--success); }
+        .message.fail { color: var(--error); }
+
+        /* زر الواتساب */
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            width: 90%;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .whatsapp-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .trainer-greeting {
+            margin-top: 20px;
+            font-size: 16px;
+            color: var(--gray);
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        /* شريط التقدم */
+        .progress-container {
+            height: 5px;
+            background-color: #e0e0e0;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .programmer-credit {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--gray);
+            font-size: 14px;
+            padding-bottom: 10px;
+        }
+        .programmer-credit span {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* تعديلات خاصة للجوال */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 20px; }
+            .question-text { font-size: 16px; }
+            .option-item { padding: 12px; }
+            .footer-nav { flex-direction: row-reverse; justify-content: space-between; width: 100%; }
+            .nav-btn.next { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="header">
+        <!-- المؤقت -->
+        <div id="timer-display" class="timer-display">20:00</div>
+        <h1>اختبار ICDL الشامل</h1>
+        <p>30 سؤال | مدة الاختبار 20 دقيقة</p>
+    </div>
+
+    <div class="quiz-body">
+        
+        <!-- شاشة البداية -->
+        <div id="start-screen" class="start-screen">
+            <div class="input-group">
+                <label for="studentName">الاسم الثلاثي:</label>
+                <input type="text" id="studentName" placeholder="اكتب اسمك هنا...">
+            </div>
+            
+            <p style="margin-bottom: 20px; font-size: 16px; color: var(--gray);">
+                سيبدأ المؤقت فور الضغط على زر البدء.<br>
+                يرجى التأكد من صوت الجهاز قبل البدء.
+            </p>
+            <button class="start-btn" onclick="startQuiz()">بدء الاختبار الآن</button>
+        </div>
+
+        <!-- منطقة الأسئلة -->
+        <div id="quiz-container">
+            <!-- سيتم توليد الأسئلة هنا -->
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="result-screen" class="result-screen">
+            <div class="score-circle" id="score-display">0%</div>
+            
+            <!-- مستوى الطالب -->
+            <div id="level-badge" class="level-badge">...</div>
+            
+            <h2 class="message" id="result-message">النتيجة النهائية</h2>
+            <p id="score-text" style="margin-bottom: 20px;">لقد حصلت على 0 من 30 نقطة.</p>
+
+            <div class="trainer-greeting">
+                مع تحيات المدرب: <br>
+                <strong>محمد شعبان ريمه</strong>
+            </div>
+
+            <br>
+            <!-- زر إرسال واتساب -->
+            <a href="#" id="whatsapp-share-btn" class="whatsapp-btn" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.034.587 1.966.88 3.089.88 3.182 0 5.768-2.586 5.769-5.767 0-3.181-2.587-5.767-5.768-5.767zm8.721 2.588c-.448-1.042-1.518-1.86-2.75-2.13-1.232-.27-3.336-.382-6.832 2.639-1.282 1.107-2.128 2.755-2.128 4.625 0 1.87.787 3.669 2.312 4.992l-.814 2.974 3.04-.796c1.186.676 2.335 1.031 3.417 1.031 3.625 0 6.57-2.945 6.57-6.571 0-3.626-2.945-6.571-6.571-6.571z"/></svg>
+                إرسال النتيجة على واتساب
+            </a>
+            
+            <br><br>
+            <button class="start-btn" onclick="location.reload()" style="font-size:14px; padding: 10px 20px;">إعادة الاختبار</button>
+        </div>
+
+    </div>
+
+    <!-- أزرار التنقل -->
+    <div class="footer-nav" id="nav-buttons">
+        <button class="nav-btn prev" id="prev-btn" onclick="prevQuestion()">السابق</button>
+        <button class="nav-btn next" id="next-btn" onclick="nextQuestion()">التالي</button>
+    </div>
+    
+    <div class="programmer-credit">
+        برمجة م. <span>محمد شعبان ريمه</span>
+    </div>
+</div>
+
+<script>
+    // مصدر الصوت
+    const successSoundUrl = 'https://actions.google.com/sounds/v1/cartoon/pop.ogg';
+
+    // بيانات الأسئلة (30 سؤال)
+    const questions = [
+        { question: "أي من العناصر التالية يعتبر Hardware وليس برمجيات؟", options: ["نظام التشغيل ويندوز", "معالج الرسوميات (Graphics Card)", "برنامج مكافحة الفيروسات", "متصفح جوجل كروم"], correct: 1 },
+        { question: "ما هو الغرض الأساسي من ذاكرة الوصول العشوائي (RAM)؟", options: ["تخزين البيانات بشكل دائم", "تخزين البيانات مؤقتاً أثناء التشغيل", "زيادة سرعة الطباعة فقط", "تقليل استهلاك الطاقة"], correct: 1 },
+        { question: "أي الشبكات التالية تغطي منطقة جغرافية صغيرة (مثل مبنى)؟", options: ["LAN", "WAN", "MAN", "WWW"], correct: 0 },
+        { question: "الوحدة التي تقوم بتنفيذ الأوامر ومعالجة البيانات تسمى:", options: ["Hard Drive", "Memory", "CPU", "Monitor"], correct: 2 },
+        { question: "أي من التالي يعتبر جهازاً لـ الإدخال والإخراج معاً؟", options: ["شاشة العرض", "لوحة المفاتيح", "محرك أقراص الذاكرة (Flash Memory)", "شاشة اللمس"], correct: 3 },
+        { question: "أين يذهب الملف عند حذفه للمرة الأولى؟", options: ["Control Panel", "Recycle Bin", "Task Manager", "C: Drive"], correct: 1 },
+        { question: "ما هو الامتداد الصحيح لملف صوتي؟", options: [".txt", ".jpg", ".mp3", ".pptx"], correct: 2 },
+        { question: "لإنشاء مجلد جديد، نضغط بزر الماوس الأيمن ونختار:", options: ["Refresh ثم Folder", "Delete then Create", "New ثم Folder", "View then Sort"], correct: 2 },
+        { question: "لتحديد (Select) جميع الملفات في مجلد واحد، نستخدم الاختصار:", options: ["Ctrl + S", "Ctrl + C", "Ctrl + A", "Ctrl + V"], correct: 2 },
+        { question: "الملفات المضغوطة (Zip) تستخدم لـ:", options: ["زيادة حجم الملفات", "حماية الملفات من الفيروسات فقط", "تقليل حجم الملفات وتجميعها", "تشفير الملفات"], correct: 2 },
+        { question: "في برنامج Word، وظيفة المفتاحين Ctrl + S هي:", options: ["فتح ملف جديد", "حفظ الملف الحالي", "طباعة المستند", "إغلاق البرنامج"], correct: 1 },
+        { question: "أداة Format Painter في الورد تستخدم لـ:", options: ["نسخ النص فقط", "نسخ تنسيق النص من مكان لآخر", "حذف التنسيق", "تغيير لون الصفحة"], correct: 1 },
+        { question: "لإدراج رأس صفحة (Header) نذهب إلى قائمة:", options: ["File", "Insert", "Home", "Layout"], correct: 1 },
+        { question: "لتحريج النص للوسط (Center Alignment) نستخدم الاختصار:", options: ["Ctrl + L", "Ctrl + R", "Ctrl + E", "Ctrl + J"], correct: 2 },
+        { question: "إذا قمت بتغيير حجم الخط في الورد، فإنني أغير:", options: ["الصفحة كاملة", "النص المحدد فقط أو النص الذي سيكتب لاحقاً", "النص غير المحدد فقط", "لون النص"], correct: 1 },
+        { question: "في Excel، الرمز $ في المعادلة (مثل $A$1) يسمى:", options: ["مرجع نسبي (Relative)", "مرجع مطلق (Absolute)", "خطأ في الكتابة", "مرجع مختلط"], correct: 1 },
+        { question: "أي دالة تستخدم لإيجاد أكبر قيمة في Excel؟", options: ["=SUM()", "=AVERAGE()", "=MAX()", "=MIN()"], correct: 2 },
+        { question: "تتقاطع العمود B مع الصف 10 لتشكل الخلية:", options: ["10B", "B10", "BB10", "1010"], correct: 1 },
+        { question: "ما هي دالة IF الشرطية؟", options: ["تستخدم لحساب المجموع", "تجيب بنتيجة إذا تحقق شرط معين", "تحسب المتوسط", "تساعد في البحث عن بيانات"], correct: 1 },
+        { question: "لترتيب البيانات أبجدياً من الألف للياء، نستخدم أمر:", options: ["Filter", "Sort A to Z", "Find & Select", "Data Validation"], correct: 1 },
+        { question: "الفرق بين Animation و Transition في PowerPoint:", options: ["لا فرق بينهما", "Animation للكائنات الداخلية، Transition للشرائح", "Transition للنصوص فقط", "Animation تظهر عند الطباعة"], correct: 1 },
+        { question: "لتشغيل العرض التقديمي نضغط على المفتاح:", options: ["F1", "F5", "Esc", "Enter"], correct: 1 },
+        { question: "لحفظ العرض بصيغة PDF نختار:", options: ["Save As ثم PDF", "Print", "Save", "Close"], correct: 0 },
+        { question: "الـ Slide Sorter View يستخدم لـ:", options: ["تعديل النصوص الدقيقة", "رؤية جميع الشرائح وتغيير ترتيبها", "تشغيل العرض", "إضافة الحواشي السفلية"], correct: 1 },
+        { question: "Speaker Notes في الباوربوينت تستخدم لـ:", options: ["عرضها للمتفرجين على الشاشة", "ملاحظات للمتحدث لا تظهر للمتفرجين", "كتابة العنوان", "تغيير الخط"], correct: 1 },
+        { question: "ما هو التصيد الاحتيالي (Phishing)؟", options: ["برنامج حماية", "رسائل وهمية لسرقة البيانات", "شبكة سريعة", "نوع من البرمجيات"], correct: 1 },
+        { question: "في البريد الإلكتروني، لإخفاء قائمة المستلمين عن بعضهم نستخدم:", options: ["To", "CC", "BCC", "Subject"], correct: 2 },
+        { question: "أي كلمة مرور التالية الأكثر أماناً؟", options: ["password123", "admin", "Tr#9kL!x2", "1990"], correct: 2 },
+        { question: "المتصفح (Web Browser) هو:", options: ["جهاز كمبيوتر", "برنامج لعرض المواقع", "شبكة إنترنت", "محرك بحث"], correct: 1 },
+        { question: "البرمجيات الخبيثة (Malware) هي:", options: ["برامج مفيدة", "برامج ضارة لسرقة البيانات", "نظام تشغيل", "ملف نصي"], correct: 1 },
+        { question: "ما هو التخزين السحابي (Cloud Storage)؟", options: ["تخزين البيانات على الهاتف فقط", "تخزين البيانات على خوادم إنترنت للوصول إليها من أي مكان", "تخزين البيانات على قرص مرن", "نوع من الفيروسات"], correct: 1 }
+    ];
+
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let studentName = "";
+    
+    // متغيرات المؤقت
+    let totalSeconds = 1200; // 20 دقيقة بالثواني
+    let timerInterval;
+
+    const startScreen = document.getElementById('start-screen');
+    const quizContainer = document.getElementById('quiz-container');
+    const navButtons = document.getElementById('nav-buttons');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const resultScreen = document.getElementById('result-screen');
+    const progressBar = document.getElementById('progress-bar');
+    const timerDisplay = document.getElementById('timer-display');
+
+    function startQuiz() {
+        const nameInput = document.getElementById('studentName');
+        studentName = nameInput.value.trim();
+
+        if (studentName === "") {
+            alert("الرجاء كتابة اسمك الثلاثي قبل البدء.");
+            return;
+        }
+
+        startScreen.style.display = 'none';
+        quizContainer.style.display = 'block';
+        navButtons.style.display = 'flex';
+        
+        // بدء المؤقت
+        startTimer();
+        loadQuestion();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(function() {
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                alert("انتهى الوقت! سيتم إرسال النتائج تلقائياً.");
+                showResults();
+                return;
+            }
+
+            totalSeconds--;
+            
+            // حساب الدقائق والثواني
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+
+            // تنسيق العرض (00:00)
+            timerDisplay.innerText = 
+                (minutes < 10 ? "0" + minutes : minutes) + ":" + 
+                (seconds < 10 ? "0" + seconds : seconds);
+
+            // تغيير اللون إذا بقي أقل من دقيقة
+            if (totalSeconds < 60) {
+                timerDisplay.classList.add('timer-warning');
+            }
+
+        }, 1000);
+    }
+
+    function loadQuestion() {
+        const questionData = questions[currentQuestionIndex];
+        
+        const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+        progressBar.style.width = `${progress}%`;
+
+        let optionsHTML = '';
+        questionData.options.forEach((option, index) => {
+            const isSelected = userAnswers[currentQuestionIndex] === index ? 'selected' : '';
+            optionsHTML += `
+                <div class="option-item ${isSelected}" onclick="selectAnswer(${index})">
+                    <span class="radio-circle"></span>
+                    <span>${option}</span>
+                </div>
+            `;
+        });
+
+        quizContainer.innerHTML = `
+            <div class="question-card" style="display: block;">
+                <h3 class="question-text">${currentQuestionIndex + 1}. ${questionData.question}</h3>
+                <div class="options-list">
+                    ${optionsHTML}
+                </div>
+            </div>
+        `;
+
+        prevBtn.disabled = currentQuestionIndex === 0;
+        if (currentQuestionIndex === questions.length - 1) {
+            nextBtn.innerText = 'إنهاء الاختبار';
+        } else {
+            nextBtn.innerText = 'التالي';
+        }
+    }
+
+    function selectAnswer(index) {
+        userAnswers[currentQuestionIndex] = index;
+        loadQuestion();
+    }
+
+    function nextQuestion() {
+        if (userAnswers[currentQuestionIndex] === null) {
+            alert('الرجاء اختيار إجابة قبل المتابعة.');
+            return;
+        }
+
+        if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            loadQuestion();
+        }
+    }
+
+    function speakWishes() {
+        if ('speechSynthesis' in window) {
+            const message = new SpeechSynthesisUtterance('محمد شعبان يتمنى لك التوفيق');
+            message.lang = 'ar-SA'; 
+            message.rate = 1;       
+            message.pitch = 1;      
+            window.speechSynthesis.speak(message);
+        }
+    }
+
+    function showResults() {
+        // إيقاف المؤقت
+        clearInterval(timerInterval);
+        timerDisplay.style.display = 'none';
+
+        quizContainer.style.display = 'none';
+        navButtons.style.display = 'none';
+        document.querySelector('.header').style.display = 'none';
+        resultScreen.style.display = 'block';
+        document.querySelector('.progress-container').style.display = 'none';
+
+        let score = 0;
+        questions.forEach((q, index) => {
+            if (userAnswers[index] === q.correct) {
+                score++;
+            }
+        });
+
+        const percentage = (score / questions.length) * 100;
+        const displayPercentage = percentage.toFixed(2);
+
+        const scoreDisplay = document.getElementById('score-display');
+        const resultMessage = document.getElementById('result-message');
+        const scoreText = document.getElementById('score-text');
+        const levelBadge = document.getElementById('level-badge');
+        const waBtn = document.getElementById('whatsapp-share-btn');
+
+        scoreDisplay.innerText = `${displayPercentage}%`;
+        scoreText.innerText = `لقد أجبت بشكل صحيح على ${score} من أصل ${questions.length} سؤال.`;
+
+        let levelText = "";
+        let levelColor = "";
+
+        if (percentage < 50) {
+            levelText = "مبتدئ (لم تنجح)";
+            levelColor = "var(--error)";
+            resultMessage.innerText = "عذراً، لم تتمكن من النجاح";
+            resultMessage.className = "message fail";
+            scoreDisplay.style.color = "var(--error)";
+            scoreDisplay.style.borderColor = "var(--error)";
+        } else if (percentage < 75) {
+            levelText = "متوسط (ناجح)";
+            levelColor = "var(--primary-color)";
+            resultMessage.innerText = "مبروك! لقد نجحت في الاختبار";
+            resultMessage.className = "message pass";
+            scoreDisplay.style.color = "var(--primary-color)";
+            scoreDisplay.style.borderColor = "var(--primary-color)";
+        } else {
+            levelText = "ممتاز (متميز)";
+            levelColor = "#fbc02d"; 
+            resultMessage.innerText = "أداء رائع! نتيجة ممتازة";
+            resultMessage.className = "message pass";
+            scoreDisplay.style.color = "#fbc02d";
+            scoreDisplay.style.borderColor = "#fbc02d";
+        }
+
+        levelBadge.innerText = levelText;
+        levelBadge.style.backgroundColor = levelColor;
+
+        // تجهيز رابط واتساب
+        const waText = `*نتيجة اختبار ICDL* 📝%0a` +
+                       `الطالب: ${studentName}%0a` +
+                       `النتيجة: ${displayPercentage}% (${levelText})%0a` +
+                       `الإجابات الصحيحة: ${score} / 30%0a` +
+                       `------------------%0a` +
+                       `مع تحيات المدرب: محمد شعبان ريمه ❤️`;
+        
+        waBtn.href = `https://wa.me/?text=${waText}`;
+
+        // الصوت
+        try {
+            const audio = new Audio(successSoundUrl);
+            audio.play();
+            audio.onended = function() { speakWishes(); };
+            audio.onerror = function() { speakWishes(); };
+        } catch (error) {
+            speakWishes();
+        }
+    }
+</script>
+
+</body>
+</html>
